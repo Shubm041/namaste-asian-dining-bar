@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="176" viewBox="0 0 240 176" role="img" aria-labelledby="title desc">
+  <title id="title">Namaste Asian Dining and Bar</title>
+  <desc id="desc">Namaste in a red oval with a green base, matching the restaurant's sign.</desc>
+  <text x="120" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1" fill="#51402b">アジアンダイニング＆バー</text>
+  <ellipse cx="120" cy="87" rx="103" ry="49" fill="#c7192e"/>
+  <path d="M20 105 Q120 132 220 105 L220 116 Q220 143 120 151 Q20 143 20 116Z" fill="#087b43"/>
+  <text x="120" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="33" font-weight="900" letter-spacing="2" fill="#fff8e9">NAMASTE</text>
+  <text x="120" y="137" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.1" fill="#fff">ASIAN DINING &amp; BAR</text>
+  <text x="120" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#725b37">TOKYO · JAPAN</text>
+</svg>
