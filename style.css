@@ -1309,10 +1309,9 @@ body{background:#fffaf0;color:#34362c}
 .spice-market-design .menu-photo-zoom span{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(185,150,95,.55);border-radius:50%;background:rgba(255,250,240,.94);color:#72593a;font-size:18px;line-height:1;opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .2s ease}
 .spice-market-design .menu-item-card:hover .menu-photo-zoom span,.spice-market-design .menu-photo-zoom:focus-visible span{opacity:1;transform:scale(1)}
 .spice-market-design .menu-photo-zoom:focus-visible{outline:3px solid #b9965f;outline-offset:-5px}
-.spice-market-design .menu-viewer{width:min(92vw,900px);max-width:none;max-height:94vh;overflow:auto;padding:18px;border:1px solid #d9ccb3;border-radius:12px;background:#fbf8f0;color:var(--market-ink);box-shadow:0 24px 80px rgba(20,18,13,.38)}
+.spice-market-design .menu-viewer{position:fixed;inset:0;margin:auto;width:min(92vw,900px);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;border:1px solid #d9ccb3;border-radius:12px;background:#fbf8f0;color:var(--market-ink);box-shadow:0 24px 80px rgba(20,18,13,.38)}
 .spice-market-design .menu-viewer::backdrop{background:rgba(38,36,29,.76);backdrop-filter:blur(5px)}
 .spice-market-design .menu-viewer .viewer-image{display:block;width:auto;max-width:100%;max-height:69vh;margin:0 auto;object-fit:contain;background:#fff;border-radius:7px}
-.spice-market-design .menu-viewer{position:relative}
 .spice-market-design .viewer-close{z-index:2;position:absolute;float:none;right:12px;top:12px;margin:0;width:34px;height:34px;border:1px solid #d6c7ac;background:#fbf8f0;color:#4d493d}
 .spice-market-design .viewer-caption{padding:14px 4px 0}
 .spice-market-design .viewer-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -1332,7 +1331,7 @@ body{background:#fffaf0;color:#34362c}
   .spice-market-design .food-orbit-item{opacity:.68}
   .spice-market-design .rating-secondary{align-items:flex-start;flex-direction:column;gap:5px}
   .spice-market-design .menu-viewer{width:94vw;padding:12px}
-  .spice-market-design .menu-viewer .viewer-image{max-height:64vh}
+  .spice-market-design .menu-viewer .viewer-image{max-height:55vh;max-height:55dvh}
   .spice-market-design .viewer-description{font-size:11px}
   .spice-market-design .menu-photo-zoom span{width:31px;height:31px;opacity:.92;transform:none}
 }
@@ -1384,6 +1383,43 @@ body{background:#fffaf0;color:#34362c}
  .spice-market-design .food-orbit-item{width:54px;border-width:3px;opacity:1}
 }
 
+/* Keep the menu viewer fixed to the phone viewport and give it a gentle entrance. */
+.spice-market-design .menu-viewer[open]{animation:viewer-panel-in .28s cubic-bezier(.2,.75,.22,1) both}
+.spice-market-design .menu-viewer::backdrop{background:rgba(38,36,29,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:viewer-backdrop-in .24s ease-out both}
+.spice-market-design .viewer-close:focus-visible{outline:2px solid #b9965f;outline-offset:3px}
+@keyframes viewer-panel-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes viewer-backdrop-in{from{background:rgba(38,36,29,0)}to{background:rgba(38,36,29,.64)}}
+
+/* A quicker, smoother opening and quiet scroll reveals across desktop and mobile. */
+.spice-market-design .opening-sequence{animation:opening-fade .54s .68s cubic-bezier(.4,0,.2,1) forwards}
+.spice-market-design .opening-brand:before{animation-duration:5s}
+.spice-market-design .hero-content{animation:hero-copy-enter .62s .08s cubic-bezier(.2,.75,.22,1) both}
+.spice-market-design .hero-visual{animation:hero-visual-enter .78s .12s cubic-bezier(.2,.75,.22,1) both}
+.spice-market-design .hero-image{animation:hero-photo-enter 1s .16s cubic-bezier(.2,.75,.22,1) both}
+.spice-market-design .hero-visual:before{animation-duration:10s}
+.spice-market-design .hero-visual:after{animation-duration:12s}
+.spice-market-design .hero-flecks{animation-duration:28s}
+.spice-market-design .food-orbit-track,.spice-market-design .food-orbit-item{animation-duration:30s}
+.spice-market-design .reveal-pending,.spice-market-design .is-visible{transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1)}
+.spice-market-design .reveal-pending{opacity:0;transform:translateY(16px) scale(.99)}
+.spice-market-design .is-visible{opacity:1;transform:translateY(0) scale(1)}
+.spice-market-design .menu-item-card.reveal-pending,.spice-market-design .more-menu-item.reveal-pending{transition-delay:var(--card-delay,0ms)}
+@keyframes hero-copy-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-visual-enter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hero-photo-enter{from{transform:scale(1.025)}to{transform:scale(1)}}
+@keyframes float-orbit-dot{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:680px){
+ .spice-market-design .menu-viewer{max-height:86vh;max-height:86dvh;padding:12px}
+ .spice-market-design .menu-viewer .viewer-image{max-height:52vh;max-height:52dvh}
+ .spice-market-design .opening-sequence{animation-delay:.5s}
+ .spice-market-design .reveal-pending,.spice-market-design .is-visible{transition-duration:.48s}
+ .spice-market-design .reveal-pending{transform:translateY(11px) scale(.995)}
+}
+@media(prefers-reduced-motion:reduce){
+ .spice-market-design .opening-sequence,.spice-market-design .opening-brand,.spice-market-design .opening-brand img,.spice-market-design .opening-brand:before,.spice-market-design .hero-content,.spice-market-design .hero-visual,.spice-market-design .hero-image,.spice-market-design .hero-visual:before,.spice-market-design .hero-visual:after,.spice-market-design .hero-flecks,.spice-market-design .food-orbit-track,.spice-market-design .food-orbit-item,.spice-market-design .menu-viewer[open],.spice-market-design .menu-viewer::backdrop{animation:none!important}
+ .spice-market-design .reveal-pending,.spice-market-design .is-visible{opacity:1!important;transform:none!important;transition:none!important}
+}
+
 /* A plain ceramic plate holds the complete rotating food circle. */
 .spice-market-design .menu-heading{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,28vw,340px);align-items:center;gap:clamp(22px,4vw,54px);margin:22px 0 28px}
 .spice-market-design .menu-badge{display:none}
@@ -1399,3 +1435,8 @@ body{background:#fffaf0;color:#34362c}
  .spice-market-design .food-orbit{width:min(76vw,285px);min-width:240px;align-self:center}
  .spice-market-design .food-orbit-item{width:clamp(58px,16vw,64px);border-width:3px}
 }
+
+/* Slow, even orbit with each dish staying upright. */
+.spice-market-design .food-orbit-track{animation:food-orbit-spin 30s linear infinite}
+.spice-market-design .food-orbit-item{animation:food-orbit-counter 30s linear infinite}
+@media(prefers-reduced-motion:reduce){.spice-market-design .food-orbit-track,.spice-market-design .food-orbit-item{animation:none!important}}

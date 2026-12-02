@@ -1,4 +1,4 @@
-const CACHE_NAME = 'namaste-site-v34';
+const CACHE_NAME = 'namaste-site-v36';
 const APP_FILES = [
   './',
   './index.html',

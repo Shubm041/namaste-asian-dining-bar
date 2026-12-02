@@ -93,6 +93,22 @@
     const viewerDescription = menuViewer.querySelector('.viewer-description');
     const closeViewer = menuViewer.querySelector('.viewer-close');
     let lastOpenedPhoto = null;
+    let lastScrollX = 0;
+    let lastScrollY = 0;
+
+    const restorePagePosition = () => {
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(lastScrollX, lastScrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
+
+    const schedulePagePositionRestore = () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(restorePagePosition);
+      });
+    };
 
     document.querySelectorAll('.menu-item-card').forEach((card) => {
       const photo = card.querySelector('.menu-item-photo');
@@ -122,7 +138,10 @@
         viewerImage.alt = viewerTitle.textContent;
         menuViewer.setAttribute('aria-label', language === 'ja' ? `${viewerTitle.textContent}の写真` : `Photo of ${viewerTitle.textContent}`);
         lastOpenedPhoto = openButton;
+        lastScrollX = window.scrollX;
+        lastScrollY = window.scrollY;
         menuViewer.showModal();
+        schedulePagePositionRestore();
       });
       photo.append(openButton);
     });
@@ -132,7 +151,15 @@
       if (event.target === menuViewer) menuViewer.close();
     });
     menuViewer.addEventListener('close', () => {
-      if (lastOpenedPhoto && !lastOpenedPhoto.closest('.menu-item-card')?.hidden) lastOpenedPhoto.focus();
+      if (lastOpenedPhoto && !lastOpenedPhoto.closest('.menu-item-card')?.hidden) {
+        try {
+          lastOpenedPhoto.focus({ preventScroll: true });
+        } catch {
+          lastOpenedPhoto.focus();
+        }
+      }
+
+      schedulePagePositionRestore();
     });
   }
 
@@ -188,7 +215,7 @@
   }
 
   const openingMotionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.setTimeout(() => document.querySelector(".opening-sequence")?.classList.add("opening-done"), openingMotionReduced ? 850 : 2500);
+  window.setTimeout(() => document.querySelector(".opening-sequence")?.classList.add("opening-done"), openingMotionReduced ? 650 : 1350);
 
   document.querySelector('#year').textContent = new Date().getFullYear();
 })();
